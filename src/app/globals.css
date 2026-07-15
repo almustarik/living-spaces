@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+:root {
+  /* brand palette — architectural neutrals through botanical greens */
+  --concrete: #d8d3c8;
+  --stone: #aaa396;
+  --charcoal: #171a17;
+  --off-white: #f1efe7;
+  --soil: #4d3527;
+  --moss: #384f36;
+  --fern: #66815c;
+  --leaf: #8ca578;
+  --lime-light: #cbd5a8;
+  --water: #a9c5bd;
+  --gold: #d9b07a;
+
+  /* the living background — GSAP tweens these as the story progresses */
+  --page-bg: #d8d3c8;
+  --page-fg: #171a17;
+}
+
+@theme inline {
+  --color-concrete: var(--concrete);
+  --color-stone: var(--stone);
+  --color-charcoal: var(--charcoal);
+  --color-offwhite: var(--off-white);
+  --color-soil: var(--soil);
+  --color-moss: var(--moss);
+  --color-fern: var(--fern);
+  --color-leaf: var(--leaf);
+  --color-lime: var(--lime-light);
+  --color-water: var(--water);
+  --color-gold: var(--gold);
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-inter), Inter, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  background-color: var(--page-bg);
+  color: var(--page-fg);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--fern);
+  color: var(--off-white);
+}
+
+:focus-visible {
+  outline: 2px solid var(--fern);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* editorial type helpers */
+.display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+.label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+/* split-text line masks */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.06em;
+}
+
+.line-inner {
+  display: block;
+  will-change: transform;
+}
+
+/* nav underline growth */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* custom cursor hides the native one only where a label takes over */
+@media (pointer: fine) {
+  [data-cursor] {
+    cursor: none;
+  }
+}
+
+/* gentle idle sway for grown leaves */
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+}
+
+.sway {
+  animation: sway 5.5s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sway {
+    animation: none;
+  }
+}
