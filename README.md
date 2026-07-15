@@ -2,7 +2,7 @@
 
 **We turn forgotten spaces into living environments.**
 
-A cinematic, scroll-driven landing page for a fictional biophilic interior & urban garden
+A cinematic, scroll-driven site for a fictional rooftop and balcony garden
 design studio in Dhaka — built for the [Greatest Animated Landing Page Ever](https://codetv.dev/hackathon/greatest-animated-landing-page-ever) challenge.
 
 > Live demo: _coming soon_
@@ -36,7 +36,7 @@ The emotional sequence: **EMPTY → CURIOUS → GROWING → ALIVE → GO OUTSIDE
 The page is one continuous transformation of a cold architectural space into a living
 botanical environment:
 
-1. **Hero — The Empty Space.** A quiet concrete interior. Dust motes in window light,
+1. **Hero — The Empty Roof.** A real exposed city rooftop. Dust motes in open light,
    a leaf shadow, one vine slowly entering as you scroll.
 2. **Manifesto.** Editorial statement lines that brighten in the reading zone; the
    load-bearing words turn green — the first color change of the story.
@@ -70,19 +70,23 @@ site slowly comes alive: concrete → warm earth → moss.
 
 | Animation | Where | How |
 | --- | --- | --- |
-| Growing vine | Hero | Original hand-drawn SVG path; `stroke-dashoffset` scrubbed by scroll, leaves placed with `getPointAtLength` and unfurled with `back.out` |
+| Cinematic hero | Hero | Real architectural photography, masked type reveals, depth shifts and a restrained ambient drift |
 | Line-masked text reveal | Everywhere | `TextReveal` — overflow-masked lines slide up; screen readers get one clean `aria-label` string |
-| Rooftop transformation | Section 3 | Pinned 320%-tall scrub timeline compositing 5 image layers + stage rail + particles |
+| Rooftop transformation | Section 3 | Pinned photographic portal expands through four stages with a synchronized rail, grid and particles |
 | Before/after wipe | Showcase | `clip-path: inset()` scrubbed as the block crosses the viewport — the scroll does the gardening, no slider handle |
 | Horizontal plant gallery | Residents | Pinned track translated by `scrollWidth − viewport`; native snap carousel on touch |
 | Root line | Process | Scaled line + branch nodes and step reveals keyed to the root tip's progress |
-| Sunrise finale | Final CTA | A 96px radial-gradient disc scaled ×14 under a scrub, then leaves close in |
+| Photographic finale | Final CTA | A real planted-terrace photograph opens through a cinematic mask as the closing invitation arrives |
 | Seed planting | Final CTA | Click-triggered timeline: bounce drop → stem draw → cotyledons open → `aria-live` message |
 | Living background | Whole page | Sections declare `data-bg`/`data-fg`; ScrollTriggers tween the CSS variables the `body` reads |
 
 ## Content management
 
-All copy, projects, plants and process steps live in `src/content/*.json` and are parsed
+Garden projects and plants now generate their own static archive and detail routes, while
+the field-notes journal is generated from Markdown. See [CONTENT-GUIDE.md](CONTENT-GUIDE.md)
+for the exact add-content workflow.
+
+Core landing-page copy, projects, plants and process steps live in `src/content/*.json` and are parsed
 through Zod schemas (`src/types/content.ts`) at build time — a typo in a content file
 fails the build instead of silently rendering a broken section. Components receive
 typed data as props; nothing editorial is hard-coded in a component.
@@ -111,8 +115,8 @@ Even each showcase project's **layout variant** (`fullBleed`, `imageLeft`, `imag
 - Every scroll effect animates `transform`, `opacity`, `clip-path` or CSS variables —
   no layout-thrashing properties.
 - All images use `next/image` with `fill` + `sizes`; only the hero scene is `priority`.
-- Placeholder art is generative SVG (tiny, sharp at any DPI); final photography should be
-  AVIF/WebP per `README-images.md`.
+- Local, credited real photography is delivered through `next/image`; the hero uses WebP
+  and the remaining editorial images are optimized on delivery.
 - Idle animations are few, slow, and use `sine.inOut` so composited layers stay cheap.
 
 ## Local setup
@@ -122,7 +126,6 @@ npm install
 npm run dev      # http://localhost:3000
 npm run build
 npm run lint
-npm run placeholders   # regenerate the placeholder art
 ```
 
 ## Deployment
@@ -139,12 +142,11 @@ made the reveals feel calm instead of springy.
 
 ## Future improvements
 
-- Real photography (specs ready in `README-images.md`)
 - Per-project case study pages
 - A lightweight WebGL displacement on the hero for fine pointers only
 - Embla-powered plant gallery physics on touch
 
 ## Image credits
 
-All current imagery is original generative SVG produced by `scripts/generate-placeholders.mjs`
-for this project. No stock photography is included yet.
+Every photograph is stored locally and attributed in [IMAGE-CREDITS.md](IMAGE-CREDITS.md),
+with direct links to its source page and the relevant Unsplash or Pexels license.

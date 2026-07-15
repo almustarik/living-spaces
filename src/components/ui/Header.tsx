@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { gsap, EASE } from "@/lib/gsap";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -72,27 +73,27 @@ export function Header({ brand, nav, cta }: HeaderProps) {
           "fixed inset-x-0 top-0 z-50 transition-all duration-500",
           scrolled
             ? "bg-[color:var(--page-bg)]/85 py-3 shadow-[0_1px_0_rgba(23,26,23,0.08)] backdrop-blur-md"
-            : "bg-transparent py-6"
+            : "bg-transparent py-6 mix-blend-difference"
         )}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-10">
-          <a href="#top" className="label !tracking-[0.2em] text-sm font-semibold">
+          <Link href="/" className="label !tracking-[0.2em] text-sm font-semibold">
             {brand}
-          </a>
+          </Link>
           <nav aria-label="Main" className="hidden items-center gap-10 md:flex">
             {nav.map((item) => (
-              <a key={item.href} href={item.href} className="nav-link label !text-[0.625rem]">
+              <Link key={item.href} href={item.href} className="nav-link label !text-[0.625rem]">
                 {item.label}
-              </a>
+              </Link>
             ))}
           </nav>
           <div className="flex items-center gap-3">
-            <a
-              href="#studio"
+            <Link
+              href="mailto:studio@mossandmortar.com?subject=Book%20a%20Site%20Visit"
               className="label hidden rounded-full border border-current px-5 py-2.5 !text-[0.625rem] transition-colors duration-300 hover:bg-moss hover:text-offwhite md:inline-block"
             >
               {cta}
-            </a>
+            </Link>
             <button
               type="button"
               className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 md:hidden"
@@ -127,7 +128,7 @@ export function Header({ brand, nav, cta }: HeaderProps) {
       >
         <div className="flex h-full flex-col justify-center gap-2 px-8">
           {nav.map((item, i) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               onClick={close}
@@ -137,15 +138,15 @@ export function Header({ brand, nav, cta }: HeaderProps) {
                 0{i + 1}
               </span>
               {item.label}
-            </a>
+            </Link>
           ))}
-          <a
-            href="#studio"
+          <Link
+            href="mailto:studio@mossandmortar.com?subject=Book%20a%20Site%20Visit"
             onClick={close}
             className="label mt-8 inline-block w-fit rounded-full border border-offwhite/50 px-6 py-3"
           >
             {cta}
-          </a>
+          </Link>
         </div>
       </div>
     </>

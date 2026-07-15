@@ -5,7 +5,6 @@ import { ArrowDown } from "lucide-react";
 import type { Site } from "@/types/content";
 import { Button } from "@/components/ui/Button";
 import { TextReveal } from "@/components/animation/TextReveal";
-import { GrowingVine } from "@/components/animation/GrowingVine";
 import { useGSAPContext } from "@/hooks/useGSAPContext";
 import { gsap, EASE } from "@/lib/gsap";
 
@@ -30,10 +29,22 @@ export function HeroSection({ site }: { site: Site }) {
       { opacity: 1, y: 0, duration: 1.1, ease: EASE.out, stagger: 0.12, delay: 1.1 }
     );
 
-    // scroll: image drifts, green breath settles over the concrete
+    gsap.fromTo(
+      ".hero-curtain",
+      { scaleY: 1 },
+      { scaleY: 0, transformOrigin: "top center", duration: 1.35, ease: EASE.inOut }
+    );
+
+    gsap.fromTo(
+      ".hero-image",
+      { scale: 1.16 },
+      { scale: 1.04, duration: 2.2, ease: EASE.out }
+    );
+
+    // scroll: the photograph drifts and the green breath settles over concrete
     gsap.to(".hero-image", {
       yPercent: 10,
-      scale: 1.06,
+      scale: 1.1,
       ease: "none",
       scrollTrigger: { trigger: section, start: "top top", end: "bottom top", scrub: true },
     });
@@ -46,17 +57,6 @@ export function HeroSection({ site }: { site: Site }) {
         scrollTrigger: { trigger: section, start: "top top", end: "bottom top", scrub: true },
       }
     );
-
-    // leaf shadows breathing across the wall
-    gsap.to(".hero-shadow", {
-      xPercent: 4,
-      yPercent: -3,
-      rotate: 1.5,
-      duration: 14,
-      ease: EASE.soft,
-      yoyo: true,
-      repeat: -1,
-    });
 
     // dust motes in the window light
     gsap.utils.toArray<HTMLElement>(".hero-particle").forEach((p, i) => {
@@ -90,36 +90,28 @@ export function HeroSection({ site }: { site: Site }) {
     <section
       ref={scope}
       id="top"
-      data-bg="#d8d3c8"
-      data-fg="#171a17"
-      className="relative flex min-h-svh flex-col justify-end overflow-hidden"
+      data-bg="#10140f"
+      data-fg="#f1efe7"
+      className="relative flex min-h-svh flex-col justify-end overflow-hidden bg-charcoal text-offwhite"
       aria-label="Introduction"
     >
       {/* scene */}
       <div className="absolute inset-0" aria-hidden="true">
         <Image
-          src="/images/hero/empty-space.svg"
+          src="/images/gardens/empty-rooftop.jpg"
           alt=""
           fill
           priority
           sizes="100vw"
-          className="hero-image object-cover"
+          className="hero-image object-cover object-[64%_50%] brightness-[0.58] contrast-[1.08] saturate-[0.65] sm:object-[50%_52%]"
         />
-        {/* readability wash */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#d8d3c8]/90 via-[#d8d3c8]/45 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#d8d3c8]/80 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#10140f]/95 via-[#10140f]/62 to-[#10140f]/10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#10140f]/90 via-transparent to-[#10140f]/35" />
+        <div className="absolute inset-5 border border-offwhite/15 sm:inset-7" />
         {/* the first breath of green, opacity driven by scroll */}
         <div className="hero-tint absolute inset-0 bg-moss mix-blend-multiply" />
-        {/* drifting leaf shadows */}
-        <div
-          className="hero-shadow absolute -right-24 top-0 h-[70%] w-[55%] opacity-25 mix-blend-multiply"
-          style={{
-            backgroundImage: "url(/images/textures/leaf-shadow.svg)",
-            backgroundSize: "cover",
-          }}
-        />
         {/* pointer-following warmth */}
-        <div className="hero-light absolute left-1/2 top-1/2 h-[60vmin] w-[60vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f4e6c4] opacity-30 blur-3xl" />
+        <div className="hero-light absolute left-1/2 top-1/2 h-[60vmin] w-[60vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#e4c98c] opacity-15 blur-3xl" />
         {/* dust motes */}
         {PARTICLES.map((p, i) => (
           <span
@@ -128,34 +120,42 @@ export function HeroSection({ site }: { site: Site }) {
             style={{ left: p.left, top: p.top, width: p.size, height: p.size }}
           />
         ))}
+        <div className="hero-curtain absolute inset-0 bg-[#10140f]" />
       </div>
 
-      {/* the vine that grows as you leave the hero */}
-      <GrowingVine
-        trigger="#top"
-        className="absolute bottom-0 left-[4%] hidden h-[78vh] w-auto lg:block"
-      />
-
       {/* copy */}
-      <div className="relative mx-auto w-full max-w-7xl px-6 pb-16 pt-32 lg:px-10 lg:pb-20">
-        <p className="hero-fade label mb-6 opacity-0">{site.hero.label}</p>
+      <div className="relative mx-auto w-full max-w-7xl px-8 pb-10 pt-28 sm:px-10 lg:px-14">
+        <div className="hero-fade mb-7 flex items-center gap-4 opacity-0">
+          <span className="h-px w-10 bg-lime" aria-hidden="true" />
+          <p className="label text-offwhite/75">{site.hero.label}</p>
+        </div>
         <TextReveal
           as="h1"
           trigger="load"
           delay={0.35}
           label={site.hero.headline.join(" ")}
-          lines={site.hero.headline}
-          className="display text-[clamp(2.6rem,13vw,4.5rem)] leading-[0.92] sm:text-[clamp(3.4rem,10vw,7rem)] lg:text-[clamp(4rem,7vw,7.75rem)]"
+          lines={site.hero.headline.map((line, index) =>
+            index === site.hero.headline.length - 1 ? (
+              <em key={line} className="font-normal text-lime">
+                {line}
+              </em>
+            ) : (
+              line
+            )
+          )}
+          className="display max-w-6xl text-[clamp(3.2rem,15vw,5.4rem)] leading-[0.84] tracking-[-0.045em] sm:text-[clamp(4.6rem,10vw,8.6rem)] lg:text-[clamp(5.25rem,8vw,9rem)]"
         />
-        <div className="mt-8 flex max-w-xl flex-col gap-6">
-          <p className="hero-fade text-base leading-relaxed opacity-0 sm:text-lg">
+        <div className="mt-6 flex max-w-xl flex-col gap-5 sm:ml-[36%] lg:ml-[48%]">
+          <p className="hero-fade max-w-lg text-base leading-relaxed text-offwhite/80 opacity-0 sm:text-lg">
             {site.hero.supporting}
           </p>
           <div className="hero-fade flex flex-wrap items-center gap-5 opacity-0">
-            <Button href="#alive">{site.hero.primaryCta}</Button>
+            <Button href="mailto:studio@mossandmortar.com?subject=Book%20a%20Site%20Visit">
+              {site.hero.primaryCta}
+            </Button>
             <a
-              href="#manifesto"
-              className="label flex min-h-11 items-center gap-3 !text-[0.65rem]"
+              href="#services"
+              className="label flex min-h-11 items-center gap-3 !text-[0.65rem] text-offwhite/75 transition-colors hover:text-lime"
             >
               {site.hero.secondaryCta}
               <ArrowDown size={14} aria-hidden className="animate-bounce" />
@@ -163,6 +163,7 @@ export function HeroSection({ site }: { site: Site }) {
           </div>
         </div>
       </div>
+
     </section>
   );
 }

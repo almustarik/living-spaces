@@ -15,8 +15,8 @@
   --gold: #d9b07a;
 
   /* the living background — GSAP tweens these as the story progresses */
-  --page-bg: #d8d3c8;
-  --page-fg: #171a17;
+  --page-bg: #10140f;
+  --page-fg: #f1efe7;
 }
 
 @theme inline {
@@ -32,8 +32,8 @@
   --color-water: var(--water);
   --color-gold: var(--gold);
 
-  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-inter), Inter, system-ui, sans-serif;
+  --font-display: var(--font-instrument), "Times New Roman", serif;
+  --font-sans: var(--font-manrope), Arial, sans-serif;
 }
 
 html {
@@ -58,9 +58,28 @@ html.lenis body {
 body {
   background-color: var(--page-bg);
   color: var(--page-fg);
-  font-family: var(--font-sans);
+  font-family: var(--font-manrope), Manrope, Arial, sans-serif;
+  min-width: 320px;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+}
+
+img {
+  -webkit-user-drag: none;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--page-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid var(--page-bg);
+  border-radius: 999px;
+  background: var(--fern);
 }
 
 ::selection {
@@ -76,10 +95,11 @@ body {
 
 /* editorial type helpers */
 .display {
-  font-family: var(--font-display);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 0.95;
+  font-family: var(--font-instrument), "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+  text-wrap: balance;
 }
 
 .label {
@@ -87,6 +107,54 @@ body {
   font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.editorial-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, currentColor 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, currentColor 5%, transparent) 1px, transparent 1px);
+  background-size: min(12.5vw, 10rem) 100%, 100% 8rem;
+}
+
+.paper-noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.12;
+  mix-blend-mode: soft-light;
+  background-image:
+    radial-gradient(circle at 17% 23%, currentColor 0 0.55px, transparent 0.8px),
+    radial-gradient(circle at 72% 68%, currentColor 0 0.45px, transparent 0.75px);
+  background-size: 11px 13px, 17px 19px;
+}
+
+.image-veil {
+  position: relative;
+  overflow: hidden;
+}
+
+.image-veil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, transparent 44%, rgb(16 20 15 / 0.32));
+  mix-blend-mode: multiply;
+}
+
+.route-shell {
+  min-height: 100svh;
+  background: var(--off-white);
+  color: var(--charcoal);
+}
+
+.route-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
 }
 
@@ -152,4 +220,153 @@ body {
   .sway {
     animation: none;
   }
+}
+
+/* rooftop climate study */
+.climate-image {
+  filter: brightness(var(--climate-brightness)) saturate(var(--climate-saturation));
+  transform: scale(1.018);
+  transition: filter 900ms cubic-bezier(0.22, 1, 0.36, 1), transform 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.climate-stage:hover .climate-image {
+  transform: scale(1.035);
+}
+
+.climate-tint {
+  background: var(--climate-warmth);
+  mix-blend-mode: color;
+  opacity: var(--climate-overlay);
+  transition: background-color 900ms ease, opacity 900ms ease;
+}
+
+.climate-sun {
+  position: absolute;
+  z-index: 2;
+  left: var(--climate-sun-x);
+  top: var(--climate-sun-y);
+  width: clamp(5rem, 9vw, 9rem);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgb(255 232 170 / 0.82);
+  box-shadow: 0 0 55px 20px rgb(255 209 122 / 0.23), 0 0 140px 55px rgb(255 219 156 / 0.12);
+  mix-blend-mode: screen;
+  transition: left 1100ms cubic-bezier(0.22, 1, 0.36, 1), top 1100ms cubic-bezier(0.22, 1, 0.36, 1), background-color 900ms ease;
+}
+
+.climate-sun span {
+  position: absolute;
+  inset: -26%;
+  border: 1px solid rgb(255 239 201 / 0.32);
+  border-radius: inherit;
+}
+
+.climate-wind {
+  position: absolute;
+  inset: 12% 0 20%;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.44;
+}
+
+.climate-wind i {
+  --wind-index: 0;
+  position: absolute;
+  left: -30%;
+  top: calc(8% + var(--wind-index) * 11%);
+  width: calc(5rem + var(--wind-index) * 0.7rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(241 239 231 / 0.82), transparent);
+  transform: rotate(calc(-4deg + var(--wind-index) * 0.8deg));
+  animation: climate-wind var(--climate-wind-speed) linear infinite;
+  animation-delay: calc(var(--wind-index) * -0.71s);
+}
+
+@keyframes climate-wind {
+  from { translate: 0 0; opacity: 0; }
+  14% { opacity: 0.75; }
+  82% { opacity: 0.42; }
+  to { translate: 155vw -1.2rem; opacity: 0; }
+}
+
+.climate-live span:first-child {
+  animation: climate-pulse 2s ease-in-out infinite;
+}
+
+@keyframes climate-pulse {
+  50% { opacity: 0.3; box-shadow: 0 0 0 5px rgb(203 213 168 / 0.08); }
+}
+
+.climate-range {
+  width: 100%;
+  height: 2rem;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+.climate-range::-webkit-slider-runnable-track {
+  height: 1px;
+  background: rgb(241 239 231 / 0.25);
+}
+
+.climate-range::-webkit-slider-thumb {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: -0.57rem;
+  appearance: none;
+  border: 4px solid #20271e;
+  border-radius: 50%;
+  background: var(--lime-light);
+  box-shadow: 0 0 0 1px var(--lime-light);
+}
+
+.climate-range::-moz-range-track {
+  height: 1px;
+  background: rgb(241 239 231 / 0.25);
+}
+
+.climate-range::-moz-range-thumb {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 4px solid #20271e;
+  border-radius: 50%;
+  background: var(--lime-light);
+  box-shadow: 0 0 0 1px var(--lime-light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .climate-image,
+  .climate-tint,
+  .climate-sun {
+    transition: none;
+  }
+
+  .climate-wind i,
+  .climate-live span:first-child {
+    animation: none;
+  }
+}
+
+/* daylight scanner for the interior project plates */
+.interior-scan {
+  left: -8%;
+  box-shadow: 0 0 42px 18px rgb(241 239 231 / 0.18);
+  transition: opacity 350ms ease;
+  animation: interior-scan 5.5s ease-in-out infinite paused;
+}
+
+.group:hover .interior-scan {
+  animation-play-state: running;
+}
+
+@keyframes interior-scan {
+  0%, 100% { left: -8%; }
+  50% { left: 108%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interior-scan { animation: none; }
 }

@@ -3,6 +3,7 @@ import type { Site } from "@/types/content";
 export function Footer({ site }: { site: Site }) {
   return (
     <footer
+      id="credits"
       className="relative overflow-hidden bg-charcoal px-6 pb-10 pt-24 text-offwhite lg:px-10"
       data-bg="#171a17"
       data-fg="#f1efe7"
@@ -41,6 +42,28 @@ export function Footer({ site }: { site: Site }) {
           <p>{site.footer.closing}</p>
           <p>{site.footer.location}</p>
         </div>
+
+        <details className="mt-5 border-t border-offwhite/10 pt-5 text-xs text-offwhite/55">
+          <summary className="label w-fit cursor-pointer !text-[0.52rem] transition-colors hover:text-lime">
+            Photography credits
+          </summary>
+          <p className="mt-4 max-w-4xl leading-relaxed">
+            Real photography by Eric Nixon, Valeria Drozdova, Maria Orlova,
+            Anna Shakhrai, Aniket Suryawanshi, Ksenia Chernaya, technobulka,
+            Charlotte May, Taryn Elliott and PAKKONTRACK,
+            William Gan, Connor Scott McManus, Aykut Koyuncu, Sanjukta, cottonbro studio, Duong Nhan,
+            Felipe Helfstein, Wendy Wei, Plantpool images and Lisa via{" "}
+            <a
+              href="https://www.pexels.com/license/"
+              target="_blank"
+              rel="noreferrer"
+              className="underline underline-offset-4"
+            >
+              Pexels
+            </a>
+            .
+          </p>
+        </details>
       </div>
     </footer>
   );

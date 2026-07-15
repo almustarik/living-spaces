@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState } from "react";
 import type { Site } from "@/types/content";
 import { Button } from "@/components/ui/Button";
@@ -15,7 +16,7 @@ export function FinalCTASection({ site }: { site: Site }) {
   const scope = useGSAPContext<HTMLElement>(({ reduced }) => {
     if (reduced) {
       gsap.set(".fin-sun", { scale: 14, opacity: 0.55 });
-      gsap.set(".fin-leaf", { xPercent: 0, yPercent: 0, opacity: 0.9 });
+      gsap.set(".fin-photo", { opacity: 0.55, scale: 1, filter: "saturate(1)" });
       gsap.set(".fin-line-1 span, .fin-line-2 span", { opacity: 1, y: 0 });
       return;
     }
@@ -38,17 +39,11 @@ export function FinalCTASection({ site }: { site: Site }) {
       { scale: 0.12, opacity: 0.9 },
       { scale: 14, opacity: 0.55, duration: 3, ease: EASE.soft }
     );
-    // leaves close in around the frame
     tl.fromTo(
-      ".fin-leaf-l",
-      { xPercent: -70, opacity: 0 },
-      { xPercent: 0, opacity: 0.9, duration: 1.6 },
-      0.8
-    ).fromTo(
-      ".fin-leaf-r",
-      { xPercent: 70, opacity: 0 },
-      { xPercent: 0, opacity: 0.9, duration: 1.6 },
-      0.9
+      ".fin-photo",
+      { opacity: 0.08, scale: 1.16, filter: "saturate(0.3)" },
+      { opacity: 0.58, scale: 1, filter: "saturate(1)", duration: 2.8, ease: EASE.soft },
+      0.4
     );
     // the two statements
     tl.fromTo(
@@ -73,33 +68,21 @@ export function FinalCTASection({ site }: { site: Site }) {
       data-bg="#171a17"
       data-fg="#f1efe7"
       className="bg-charcoal text-offwhite"
-      aria-label="Go outside and grow something"
+      aria-label="Make space and grow something"
     >
       {/* pinned sunrise stage */}
       <div className="fin-stage relative flex h-svh items-center justify-center overflow-hidden">
+        <Image
+          src="/images/gardens/terrace-evening.jpg"
+          alt="A real planted terrace glowing in the last light of day"
+          fill
+          sizes="100vw"
+          className="fin-photo object-cover object-[58%_50%] opacity-10"
+        />
+        <div className="absolute inset-0 bg-charcoal/55" />
         <div
           aria-hidden="true"
           className="fin-sun absolute left-1/2 top-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,#f6dfa2_0%,#d9b07a_45%,transparent_70%)]"
-        />
-        <div
-          aria-hidden="true"
-          className="fin-leaf fin-leaf-l absolute -left-10 bottom-0 h-[70%] w-[38%] opacity-0"
-          style={{
-            backgroundImage: "url(/images/textures/leaf-shadow.svg)",
-            backgroundSize: "cover",
-            filter:
-              "brightness(0) saturate(100%) invert(48%) sepia(12%) saturate(1100%) hue-rotate(60deg)",
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="fin-leaf fin-leaf-r absolute -right-10 top-0 h-[70%] w-[38%] scale-x-[-1] opacity-0"
-          style={{
-            backgroundImage: "url(/images/textures/leaf-shadow.svg)",
-            backgroundSize: "cover",
-            filter:
-              "brightness(0) saturate(100%) invert(48%) sepia(12%) saturate(1100%) hue-rotate(60deg)",
-          }}
         />
 
         <div className="relative z-10 px-6 text-center">
@@ -126,10 +109,10 @@ export function FinalCTASection({ site }: { site: Site }) {
           {site.finale.supporting}
         </p>
         <div className="flex flex-wrap items-center justify-center gap-5">
-          <Button href="mailto:studio@mossandmortar.com?subject=Design%20my%20space">
+          <Button href="mailto:studio@mossandmortar.com?subject=Book%20a%20Site%20Visit">
             {site.finale.primaryCta}
           </Button>
-          <Button href="#plants" variant="outline" className="text-offwhite">
+          <Button href="#services" variant="outline" className="text-offwhite">
             {site.finale.secondaryCta}
           </Button>
         </div>

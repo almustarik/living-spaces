@@ -5,177 +5,151 @@ import type { Site } from "@/types/content";
 import { useGSAPContext } from "@/hooks/useGSAPContext";
 import { gsap, EASE } from "@/lib/gsap";
 
-/**
- * The centerpiece: a pinned, scroll-built transformation of an abandoned
- * rooftop into a living garden, staged as LIGHT → TEXTURE → GROWTH → LIFE.
- * Each stage is a separate transparent layer composited over the empty
- * scene and revealed by the scrubbed timeline, so the garden is literally
- * constructed around the viewer as they scroll.
- */
 export function TransformationSection({ site }: { site: Site }) {
   const scope = useGSAPContext<HTMLElement>(({ reduced }) => {
-    const stageEls = gsap.utils.toArray<HTMLElement>(".tf-stage");
+    const stages = gsap.utils.toArray<HTMLElement>(".tf-stage");
 
     if (reduced) {
-      // static ending: the finished garden and the closing line
-      gsap.set(".tf-alive", { opacity: 1, clipPath: "circle(150% at 50% 60%)" });
+      gsap.set(".tf-alive", { opacity: 1, scale: 1, filter: "saturate(1.05) brightness(.88)", clipPath: "inset(0%)" });
       gsap.set(".tf-finale", { opacity: 1, y: 0 });
-      gsap.set(stageEls, { opacity: 1 });
+      gsap.set(".tf-progress", { scaleX: 1 });
       return;
     }
 
-    const setStage = (active: number) => () =>
-      stageEls.forEach((el, i) =>
-        el.classList.toggle("tf-stage-active", i === active)
-      );
+    const setStage = (active: number) => () => {
+      stages.forEach((stage, index) => stage.classList.toggle("tf-stage-active", index === active));
+    };
 
-    const tl = gsap.timeline({
+    const timeline = gsap.timeline({
       defaults: { ease: "none" },
       scrollTrigger: {
         trigger: scope.current,
         start: "top top",
-        end: "+=320%",
+        end: "+=360%",
         pin: true,
         scrub: 1,
         anticipatePin: 1,
       },
     });
 
-    // 01 LIGHT — the sun finds the roof
-    tl.call(setStage(0))
-      .to(".tf-light", { opacity: 0.55, duration: 1.6 })
-      .to(".tf-base", { filter: "saturate(1.06) brightness(1.05)", duration: 1.6 }, "<");
-
-    // 02 TEXTURE — deck, planters, somewhere to sit
-    tl.call(setStage(1), [], ">-0.2")
-      .fromTo(".tf-deck", { opacity: 0, yPercent: 6 }, { opacity: 1, yPercent: 0, duration: 1.4 })
-      .fromTo(
-        ".tf-planters",
-        { opacity: 0, yPercent: 4 },
-        { opacity: 1, yPercent: 0, duration: 1.4 },
-        "<0.5"
-      );
-
-    // 03 GROWTH — the green arrives, rising from its pots
-    tl.call(setStage(2), [], ">-0.2").fromTo(
-      ".tf-green",
-      { opacity: 0, scaleY: 0.72, transformOrigin: "50% 88%" },
-      { opacity: 1, scaleY: 1, duration: 2, ease: EASE.soft }
+    timeline.fromTo(".tf-progress", { scaleX: 0 }, { scaleX: 1, duration: 8.2 }, 0);
+    timeline.call(setStage(0), [], 0).fromTo(
+      ".tf-alive",
+      {
+        opacity: 0.22,
+        scale: 1.2,
+        filter: "saturate(.55) brightness(.68)",
+        clipPath: "inset(12% 41% 12% 41%)",
+      },
+      {
+        opacity: 0.78,
+        scale: 1.14,
+        filter: "saturate(.72) brightness(.76)",
+        clipPath: "inset(10% 33% 10% 33%)",
+        duration: 1.8,
+      }
     );
+    timeline.to(".tf-base", { filter: "grayscale(.75) brightness(.48)", scale: 1.04, duration: 1.8 }, "<");
+    timeline.to(".tf-sunread", { opacity: 1, duration: 0.8 }, "<.4");
 
-    // 04 LIFE — golden hour floods in, the finished scene breathes
-    tl.call(setStage(3), [], ">-0.2")
-      .fromTo(
-        ".tf-alive",
-        { opacity: 0, clipPath: "circle(6% at 50% 60%)" },
-        { opacity: 1, clipPath: "circle(150% at 50% 60%)", duration: 2.4 }
-      )
-      .fromTo(
-        ".tf-particles span",
-        { opacity: 0 },
-        { opacity: 0.8, duration: 0.8, stagger: 0.06 },
-        "<1"
-      )
-      .fromTo(
-        ".tf-finale",
-        { opacity: 0, y: 40 },
-        { opacity: 1, y: 0, duration: 1.4, ease: EASE.out },
-        ">-0.4"
-      );
-
-    // idle drift for the particles, independent of scroll
-    gsap.utils.toArray<HTMLElement>(".tf-particles span").forEach((p, i) => {
-      gsap.to(p, {
-        y: -24 - i * 4,
-        x: i % 2 ? 10 : -10,
-        duration: 5 + i,
-        ease: EASE.soft,
-        yoyo: true,
-        repeat: -1,
-      });
+    timeline.call(setStage(1), [], ">-.15").to(".tf-alive", {
+      clipPath: "inset(7% 24% 7% 24%)",
+      filter: "saturate(.86) brightness(.8)",
+      scale: 1.1,
+      duration: 1.8,
     });
+    timeline.to(".tf-grid", { opacity: 0.22, duration: 1.1 }, "<");
+
+    timeline.call(setStage(2), [], ">-.15").to(".tf-alive", {
+      clipPath: "inset(3% 9% 3% 9%)",
+      filter: "saturate(1) brightness(.85)",
+      scale: 1.045,
+      duration: 2,
+      ease: EASE.soft,
+    });
+
+    timeline.call(setStage(3), [], ">-.15").to(".tf-alive", {
+      opacity: 1,
+      clipPath: "inset(0% 0% 0% 0%)",
+      filter: "saturate(1.06) brightness(.88)",
+      scale: 1,
+      duration: 2.4,
+      ease: EASE.soft,
+    });
+    timeline.to(".tf-grid", { opacity: 0, duration: 1 }, "<.5");
+    timeline.fromTo(".tf-finale", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 1.2, ease: EASE.out }, ">-.3");
   });
 
   return (
     <section
       ref={scope}
       id="alive"
-      data-bg="#3f4a3c"
+      data-bg="#111711"
       data-fg="#f1efe7"
-      className="relative h-svh overflow-hidden"
-      aria-label="From empty to alive — a rooftop transformation"
+      className="relative h-svh overflow-hidden bg-[#111711] text-offwhite"
+      aria-label="A real rooftop transformed from exposed slab to planted garden"
+      data-cursor="SCROLL THE STUDY"
     >
-      {/* layered scene */}
-      <div className="absolute inset-0" aria-hidden="true">
+      <div className="absolute inset-3 overflow-hidden border border-offwhite/20 sm:inset-6">
         <Image
-          src="/images/gardens/transformation-empty.svg"
+          src="/images/gardens/empty-rooftop.jpg"
           alt=""
           fill
           sizes="100vw"
-          className="tf-base object-cover"
+          className="tf-base object-cover brightness-[0.58] grayscale-[0.45]"
         />
-        <div className="tf-light absolute inset-0 bg-gradient-to-b from-[#f2d99b]/70 via-[#e8c97a]/30 to-transparent opacity-0" />
         <Image
-          src="/images/gardens/overlay-deck.svg"
+          src="/images/gardens/rooftop-path.jpg"
           alt=""
           fill
           sizes="100vw"
-          className="tf-deck object-cover opacity-0"
+          className="tf-alive object-cover object-[62%_55%] opacity-0 sm:object-[54%_58%]"
         />
-        <Image
-          src="/images/gardens/overlay-planters.svg"
-          alt=""
-          fill
-          sizes="100vw"
-          className="tf-planters object-cover opacity-0"
+        <div
+          className="tf-grid absolute inset-0 opacity-0"
+          style={{
+            backgroundImage: "linear-gradient(rgba(241,239,231,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(241,239,231,.22) 1px,transparent 1px)",
+            backgroundSize: "min(8vw,96px) min(8vw,96px)",
+          }}
         />
-        <Image
-          src="/images/gardens/overlay-green.svg"
-          alt=""
-          fill
-          sizes="100vw"
-          className="tf-green object-cover opacity-0"
-        />
-        <Image
-          src="/images/gardens/transformation-alive.svg"
-          alt="A rooftop garden alive with palms, planters and golden evening light"
-          fill
-          sizes="100vw"
-          className="tf-alive object-cover opacity-0"
-        />
-        <div className="tf-particles absolute inset-0">
-          {[18, 34, 52, 66, 78, 88].map((left, i) => (
-            <span
-              key={i}
-              className="absolute h-1 w-1 rounded-full bg-[#f7e9c0] opacity-0"
-              style={{ left: `${left}%`, top: `${28 + ((i * 13) % 40)}%` }}
-            />
-          ))}
-        </div>
-        {/* legibility gradient for the stage rail + finale */}
-        <div className="absolute inset-0 bg-gradient-to-r from-charcoal/45 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-charcoal/82 via-transparent to-charcoal/38" />
       </div>
 
-      {/* stage rail */}
-      <ol className="absolute left-6 top-1/2 z-10 flex -translate-y-1/2 flex-col gap-6 text-offwhite lg:left-10">
-        {site.transformation.stages.map((stage) => (
-          <li
-            key={stage.number}
-            className="tf-stage flex items-baseline gap-3 opacity-40 transition-all duration-500 [&.tf-stage-active]:opacity-100 [&.tf-stage-active]:translate-x-2"
-          >
-            <span className="display text-2xl italic">{stage.number}</span>
-            <span className="label !text-[0.6rem]">{stage.label}</span>
-          </li>
-        ))}
-      </ol>
+      <div className="absolute inset-x-6 top-24 z-10 flex items-start justify-between gap-6 sm:inset-x-10 sm:top-24">
+        <div className="max-w-xl border-l border-lime pl-5">
+          <p className="route-kicker text-lime">REAL SPACES · REAL PLANTS · NO RENDERS</p>
+          <p className="display mt-3 text-3xl sm:text-5xl">From exposed slab<br /><em>to a climate of its own.</em></p>
+        </div>
+        <div className="hidden grid-cols-2 gap-x-8 gap-y-3 text-right sm:grid">
+          <p className="route-kicker text-offwhite/40">Site</p><p className="route-kicker">Dhanmondi / Roof 08</p>
+          <p className="route-kicker text-offwhite/40">Exposure</p><p className="route-kicker">West / High wind</p>
+          <p className="route-kicker text-offwhite/40">Status</p><p className="route-kicker text-lime">Built / Growing</p>
+        </div>
+      </div>
 
-      {/* finale statement */}
-      <div className="tf-finale absolute inset-x-0 bottom-16 z-10 px-6 text-center opacity-0">
-        <p className="display mx-auto max-w-4xl text-4xl text-offwhite drop-shadow-[0_2px_16px_rgba(23,26,23,0.5)] sm:text-6xl">
-          {site.transformation.finale[0]}
-          <br />
-          <em className="text-lime">{site.transformation.finale[1]}</em>
+      <div className="tf-sunread absolute left-6 top-[42%] z-10 hidden opacity-0 sm:left-10 sm:block">
+        <p className="display text-6xl italic">7.2h</p>
+        <p className="route-kicker mt-2 text-offwhite/55">Direct sun / dry season</p>
+      </div>
+
+      <div className="tf-finale absolute inset-x-6 bottom-48 z-10 opacity-0 sm:bottom-40">
+        <p className="display ml-auto max-w-3xl text-right text-5xl drop-shadow-[0_4px_30px_rgba(0,0,0,.5)] sm:text-7xl lg:text-8xl">
+          {site.transformation.finale[0]}<br /><em className="text-lime">{site.transformation.finale[1]}</em>
         </p>
+      </div>
+
+      <div className="absolute inset-x-6 bottom-24 z-10 sm:inset-x-10 sm:bottom-10">
+        <div className="relative h-px bg-offwhite/25">
+          <div className="tf-progress absolute inset-y-0 left-0 w-full origin-left bg-lime" />
+        </div>
+        <ol className="mt-5 grid grid-cols-4 gap-2">
+          {site.transformation.stages.map((stage) => (
+            <li key={stage.number} className="tf-stage border-l border-offwhite/20 pl-3 opacity-38 transition-all duration-500 [&.tf-stage-active]:border-lime [&.tf-stage-active]:opacity-100 sm:pl-4">
+              <span className="display block text-2xl italic sm:text-3xl">{stage.number}</span>
+              <span className="route-kicker mt-1 hidden text-offwhite/72 sm:block">{stage.label}</span>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

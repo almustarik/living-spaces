@@ -1,89 +1,44 @@
-"use client";
-
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import type { Plant, Site } from "@/types/content";
-import { SectionLabel } from "@/components/ui/SectionLabel";
-import { TextReveal } from "@/components/animation/TextReveal";
 import { PlantCard } from "@/components/plants/PlantCard";
-import { PlantMarquee } from "@/components/plants/PlantMarquee";
-import { useGSAPContext } from "@/hooks/useGSAPContext";
-import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { gsap } from "@/lib/gsap";
-import { cn } from "@/lib/utils";
 
-/**
- * The botanical casting catalogue. On desktop the gallery is pinned and
- * pans horizontally as you scroll; on touch/small screens (and reduced
- * motion) it is a native swipe carousel with scroll snapping.
- */
-export function PlantCollectionSection({
-  site,
-  plants,
-}: {
-  site: Site;
-  plants: Plant[];
-}) {
-  const desktop = useMediaQuery("(min-width: 1024px)");
-
-  const scope = useGSAPContext<HTMLElement>(
-    ({ reduced }) => {
-      if (reduced || !desktop) return;
-      const track = scope.current?.querySelector<HTMLElement>(".plant-track");
-      const stage = scope.current?.querySelector<HTMLElement>(".plant-stage");
-      if (!track || !stage) return;
-
-      gsap.to(track, {
-        x: () => -(track.scrollWidth - stage.clientWidth),
-        ease: "none",
-        scrollTrigger: {
-          trigger: stage,
-          start: "top top",
-          end: () => `+=${track.scrollWidth - stage.clientWidth}`,
-          pin: true,
-          scrub: 1,
-          invalidateOnRefresh: true,
-        },
-      });
-    },
-    [desktop, plants.length]
-  );
-
+export function PlantCollectionSection({ site, plants }: { site: Site; plants: Plant[] }) {
   return (
     <section
-      ref={scope}
       id="plants"
-      data-bg="#e4e2d4"
-      data-fg="#171a17"
-      className="py-28 sm:py-36"
-      aria-label="Ornamental plant collection"
+      data-bg="#141b14"
+      data-fg="#f1efe7"
+      className="editorial-grid overflow-hidden bg-[#141b14] py-28 text-offwhite sm:py-40"
+      aria-label="Ornamental plants for rooftops, balconies and interiors"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <SectionLabel>{site.plants.label}</SectionLabel>
-        <TextReveal
-          as="h2"
-          label={site.plants.title}
-          lines={[site.plants.title]}
-          className="display mt-6 text-5xl sm:text-7xl lg:text-8xl"
-        />
-        <p className="mt-6 max-w-md font-display text-xl italic opacity-70">
-          {site.plants.supporting}
-        </p>
-      </div>
+        <div className="grid gap-10 border-t border-offwhite/20 pt-6 lg:grid-cols-[13rem_1fr_20rem] lg:items-end">
+          <div>
+            <p className="route-kicker text-lime">{site.plants.label}</p>
+            <p className="display mt-5 text-6xl italic text-offwhite/20">08</p>
+          </div>
+          <h2 className="display max-w-4xl text-[clamp(4.5rem,9vw,9rem)] leading-[0.78]">
+            Species for<br /><em className="text-lime">sky & shelter.</em>
+          </h2>
+          <div>
+            <p className="text-sm leading-7 text-offwhite/58">{site.plants.supporting}</p>
+            <Link href="/plants" className="route-kicker mt-7 flex min-h-11 items-center gap-3 text-lime">
+              Open complete plant index <ArrowUpRight size={16} />
+            </Link>
+          </div>
+        </div>
 
-      <PlantMarquee plants={plants} />
-
-      <div className={cn("plant-stage", desktop && "flex h-svh items-center overflow-hidden")}>
-        <ul
-          className={cn(
-            "plant-track flex gap-8 px-6 lg:px-10",
-            !desktop && "snap-x snap-mandatory overflow-x-auto pb-8 [scrollbar-width:thin]"
-          )}
-        >
-          {plants.map((plant, i) => (
-            <li key={plant.slug} className="flex shrink-0">
-              <PlantCard plant={plant} index={i} />
-            </li>
+        <div className="mt-20 grid gap-x-6 gap-y-20 md:grid-cols-2 lg:mt-28 lg:grid-cols-4">
+          {plants.map((plant, index) => (
+            <div
+              key={plant.slug}
+              className={index === 0 ? "lg:col-span-2 lg:row-span-2" : index === 5 ? "lg:col-span-2" : ""}
+            >
+              <PlantCard plant={plant} index={index} featured={index === 0 || index === 5} />
+            </div>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   );
