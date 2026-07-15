@@ -1,0 +1,73 @@
+{
+  "brand": "MOSS & MORTAR",
+  "tagline": "Biophilic interiors and urban gardens.",
+  "statement": "We turn forgotten spaces into living environments.",
+  "nav": [
+    { "label": "Spaces", "href": "#spaces" },
+    { "label": "Plants", "href": "#plants" },
+    { "label": "Process", "href": "#process" },
+    { "label": "Studio", "href": "#studio" }
+  ],
+  "cta": "Grow a Space",
+  "hero": {
+    "label": "BIOPHILIC INTERIORS · URBAN GARDENS",
+    "headline": ["EMPTY SPACES", "ARE WAITING", "TO BREATHE."],
+    "supporting": "We transform rooftops, balconies and interiors into living environments shaped by light, texture and plants.",
+    "primaryCta": "Enter the Garden",
+    "secondaryCta": "Scroll to Grow"
+  },
+  "manifesto": {
+    "lines": [
+      { "text": "WE SPEND OUR DAYS", "accents": [] },
+      { "text": "LOOKING THROUGH GLASS.", "accents": ["GLASS."] },
+      { "text": "WE DESIGN SPACES", "accents": ["SPACES"] },
+      { "text": "THAT INVITE US", "accents": [] },
+      { "text": "BACK OUTSIDE.", "accents": ["OUTSIDE."] }
+    ],
+    "supporting": "A garden does more than decorate a space. It changes the light, softens sound, creates movement and gives us a reason to slow down."
+  },
+  "transformation": {
+    "stages": [
+      { "number": "01", "label": "LIGHT" },
+      { "number": "02", "label": "TEXTURE" },
+      { "number": "03", "label": "GROWTH" },
+      { "number": "04", "label": "LIFE" }
+    ],
+    "finale": ["ONE SPACE.", "A THOUSAND SMALL LIVES."]
+  },
+  "showcase": {
+    "label": "SELECTED SPACES",
+    "title": "Forgotten corners, remembered."
+  },
+  "plants": {
+    "label": "THE COLLECTION",
+    "title": "MEET THE RESIDENTS",
+    "supporting": "Every space begins with the right living personalities."
+  },
+  "process": {
+    "label": "HOW WE WORK",
+    "title": "Slow by design."
+  },
+  "finale": {
+    "statement": ["YOU HAVE SCROLLED", "FAR ENOUGH."],
+    "secondStatement": ["NOW GO OUTSIDE", "AND GROW SOMETHING."],
+    "supporting": "Start with one pot, one corner, one morning in the sun.",
+    "primaryCta": "Design My Space",
+    "secondaryCta": "Explore the Plants",
+    "seedAction": "Plant a Seed",
+    "seedMessage": "Everything living begins small."
+  },
+  "footer": {
+    "description": "Biophilic interiors and urban gardens.",
+    "links": [
+      { "label": "Spaces", "href": "#spaces" },
+      { "label": "Plants", "href": "#plants" },
+      { "label": "Process", "href": "#process" },
+      { "label": "Instagram", "href": "https://instagram.com" },
+      { "label": "Email", "href": "mailto:studio@mossandmortar.com" }
+    ],
+    "closing": "Made with soil, sunlight and a little JavaScript.",
+    "location": "Dhaka · Bangladesh · 2026",
+    "backgroundWord": "GROW"
+  }
+}

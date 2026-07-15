@@ -1,0 +1,58 @@
+[
+  {
+    "id": "floating-courtyard",
+    "title": "The Floating Courtyard",
+    "slug": "floating-courtyard",
+    "category": "Rooftop Garden",
+    "location": "Dhaka, Bangladesh",
+    "area": "720 sq ft",
+    "description": "A tropical rooftop retreat designed around shade, movement and evening conversation.",
+    "coverImage": "/images/gardens/floating-courtyard.svg",
+    "beforeImage": "/images/gardens/transformation-empty.svg",
+    "afterImage": "/images/gardens/transformation-alive.svg",
+    "featured": true,
+    "layout": "fullBleed"
+  },
+  {
+    "id": "quiet-balcony",
+    "title": "The Quiet Balcony",
+    "slug": "quiet-balcony",
+    "category": "Balcony Garden",
+    "location": "Uttara, Dhaka",
+    "area": "110 sq ft",
+    "description": "A compact balcony transformed into a layered ornamental garden for slow mornings.",
+    "coverImage": "/images/gardens/quiet-balcony.svg",
+    "beforeImage": "/images/gardens/quiet-balcony.svg",
+    "afterImage": "/images/gardens/quiet-balcony.svg",
+    "featured": false,
+    "layout": "imageLeft"
+  },
+  {
+    "id": "living-wall",
+    "title": "The Living Wall",
+    "slug": "living-wall",
+    "category": "Interior Installation",
+    "location": "Gulshan, Dhaka",
+    "area": "18 ft × 9 ft",
+    "description": "A vertical botanical composition that softens a modern commercial interior.",
+    "coverImage": "/images/gardens/living-wall.svg",
+    "beforeImage": "/images/gardens/living-wall.svg",
+    "afterImage": "/images/gardens/living-wall.svg",
+    "featured": false,
+    "layout": "imageRight"
+  },
+  {
+    "id": "inner-forest",
+    "title": "The Inner Forest",
+    "slug": "inner-forest",
+    "category": "Indoor Garden",
+    "location": "Banani, Dhaka",
+    "area": "340 sq ft",
+    "description": "A collection of palms, filtered light and natural materials designed to bring the outdoors inside.",
+    "coverImage": "/images/gardens/inner-forest.svg",
+    "beforeImage": "/images/gardens/inner-forest.svg",
+    "afterImage": "/images/gardens/inner-forest.svg",
+    "featured": false,
+    "layout": "overlay"
+  }
+]
