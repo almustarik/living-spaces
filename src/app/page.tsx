@@ -1,18 +1,11 @@
-import { site, gardens, plants, processSteps } from "@/lib/content";
+import { site, gardens, plants } from "@/lib/content";
 import { Header } from "@/components/ui/Header";
 import { Footer } from "@/components/ui/Footer";
-import { SoundToggle } from "@/components/ui/SoundToggle";
 import { ThemeShift } from "@/components/animation/ThemeShift";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
-import { EditorialIndexSection } from "@/components/sections/EditorialIndexSection";
-import { ManifestoSection } from "@/components/sections/ManifestoSection";
-import { TransformationSection } from "@/components/sections/TransformationSection";
-import { ClimateLabSection } from "@/components/sections/ClimateLabSection";
-import { InteriorSpacesSection } from "@/components/sections/InteriorSpacesSection";
-import { GardenShowcaseSection } from "@/components/sections/GardenShowcaseSection";
-import { PlantCollectionSection } from "@/components/sections/PlantCollectionSection";
-import { ProcessSection } from "@/components/sections/ProcessSection";
+import { SelectedSpacesSection } from "@/components/sections/SelectedSpacesSection";
+import { OrnamentalEditSection } from "@/components/sections/OrnamentalEditSection";
 import { FinalCTASection } from "@/components/sections/FinalCTASection";
 
 export default function Home() {
@@ -22,22 +15,20 @@ export default function Home() {
       <main>
         <HeroSection site={site} />
         <ServicesSection site={site} />
-        <EditorialIndexSection />
-        <ManifestoSection site={site} />
-        <TransformationSection site={site} />
-        <ClimateLabSection site={site} />
-        <InteriorSpacesSection
-          site={site}
-          gardens={gardens.filter((garden) => garden.category.includes("Interior"))}
+        <SelectedSpacesSection
+          gardens={gardens.filter((garden) =>
+            ["floating-courtyard", "quiet-balcony", "window-canopy"].includes(garden.slug)
+          )}
         />
-        <GardenShowcaseSection site={site} gardens={gardens.filter((garden) => garden.featured)} />
-        <PlantCollectionSection site={site} plants={plants} />
-        <ProcessSection site={site} steps={processSteps} />
+        <OrnamentalEditSection
+          plants={plants.filter((plant) =>
+            ["monstera-deliciosa", "areca-palm", "snake-plant", "boston-fern", "bougainvillea"].includes(plant.slug)
+          )}
+        />
         <FinalCTASection site={site} />
       </main>
       <Footer site={site} />
       <ThemeShift />
-      <SoundToggle />
     </>
   );
 }

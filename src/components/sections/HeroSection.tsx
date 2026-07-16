@@ -98,12 +98,12 @@ export function HeroSection({ site }: { site: Site }) {
       {/* scene */}
       <div className="absolute inset-0" aria-hidden="true">
         <Image
-          src="/images/gardens/empty-rooftop.jpg"
+          src="/images/gardens/rooftop-path.jpg"
           alt=""
           fill
           priority
           sizes="100vw"
-          className="hero-image object-cover object-[64%_50%] brightness-[0.58] contrast-[1.08] saturate-[0.65] sm:object-[50%_52%]"
+          className="hero-image object-cover object-[58%_50%] brightness-[0.58] contrast-[1.08] saturate-[0.88] sm:object-[54%_52%]"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#10140f]/95 via-[#10140f]/62 to-[#10140f]/10" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#10140f]/90 via-transparent to-[#10140f]/35" />
@@ -121,6 +121,14 @@ export function HeroSection({ site }: { site: Site }) {
           />
         ))}
         <div className="hero-curtain absolute inset-0 bg-[#10140f]" />
+      </div>
+
+      <div className="hero-fade absolute right-10 top-32 z-10 hidden border-l border-offwhite/25 pl-5 opacity-0 lg:block">
+        {["Rooftop", "Balcony", "Interior"].map((item, index) => (
+          <p key={item} className="route-kicker mb-4 flex gap-4 text-offwhite/60">
+            <span className="text-lime">0{index + 1}</span>{item} gardening
+          </p>
+        ))}
       </div>
 
       {/* copy */}
